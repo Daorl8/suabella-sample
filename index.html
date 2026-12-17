@@ -400,7 +400,12 @@ html[data-br="gj"] .ap{ display:none !important; }
 .mode-hz .br-map{ order:2; aspect-ratio:auto; height:min(70%, 520px); border:1px solid var(--rule); }
 .mode-hz .br-btns{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 .mode-hz .br-btns .btn.fill{ grid-column:auto; }
-.mode-hz .site-foot{ position:relative; z-index:1; }
+/* 푸터 — 가로 마지막 장(세로로 쌓음) · 페이지 끝에서 아래로 내려가지 않음 */
+.mode-hz .site-foot{ width:var(--vw); height:100%; padding:0 var(--edge); background:transparent; position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; }
+.mode-hz .site-foot > .wrap{ max-width:none; padding:0; width:min(100%, 560px); margin:0 auto; }
+.mode-hz .ft-grid{ grid-template-columns:minmax(0,1fr); gap:26px; }
+.mode-hz .site-foot .logo img{ height:84px; }
+.mode-hz .site-foot .copy{ margin-top:28px; }
 </style>
 </head>
 <body>
@@ -649,7 +654,7 @@ html[data-br="gj"] .ap{ display:none !important; }
 </div>
 </main>
 
-<footer class="site-foot">
+<footer class="site-foot" role="contentinfo" data-bg="#5A0D17">
   <div class="wrap">
     <div class="ft-grid">
       <a class="logo" href="#top" aria-label="수아벨라 처음으로"><img src="sb-logo.png" alt="수아벨라" width="260" height="267" loading="lazy" decoding="async" /></a>
@@ -748,7 +753,7 @@ html[data-br="gj"] .ap{ display:none !important; }
     /* 선: 트랙 끝까지 이어지는 물결 · 밝은 곳은 빨강 · 어두운 곳은 분홍 */
     lineHzs.setAttribute('viewBox','0 0 '+W+' '+pinH); lineHzs.style.width=W+'px';
     var d='M0 '+(pinH*.86).toFixed(1), x=0, up=true, sx=Math.max(420,VW*.42);
-    while(x<W){ var nx=Math.min(W,x+sx), y0=pinH*(up?.93:.80), y1=pinH*(up?.80:.93); d+=' C '+(x+sx*.4).toFixed(1)+' '+y0.toFixed(1)+', '+(nx-sx*.4).toFixed(1)+' '+y1.toFixed(1)+', '+nx.toFixed(1)+' '+y1.toFixed(1); x=nx; up=!up; }
+    while(x<W){ var nx=Math.min(W,x+sx), dx2=(nx-x)*.4, y0=pinH*(up?.93:.80), y1=pinH*(up?.80:.93); d+=' C '+(x+dx2).toFixed(1)+' '+y0.toFixed(1)+', '+(nx-dx2).toFixed(1)+' '+y1.toFixed(1)+', '+nx.toFixed(1)+' '+y1.toFixed(1); x=nx; up=!up; }
     lineHz.setAttribute('d',d); lineHz.style.strokeDasharray='1';
     grad.setAttribute('x2',W);
     while(grad.firstChild){ grad.removeChild(grad.firstChild); }
@@ -791,9 +796,16 @@ html[data-br="gj"] .ap{ display:none !important; }
     camAt(pos);
   }
 
+  /* 가로 모드에선 푸터도 트랙 마지막 장으로(앞에 번짐 틈) · 다른 모드에선 main 뒤로 되돌림 */
+  var foot=document.querySelector('.site-foot'), fgap=document.createElement('div'); fgap.className='hz-gap'; fgap.setAttribute('aria-hidden','true');
+  function placeFoot(inTrack){
+    if(inTrack && foot.parentNode!==hzTrack){ hzTrack.appendChild(fgap); hzTrack.appendChild(foot); foot.setAttribute('data-stop',''); }
+    if(!inTrack && foot.parentNode===hzTrack){ hzTrack.removeChild(fgap); main.parentNode.insertBefore(foot, main.nextSibling); foot.removeAttribute('data-stop'); }
+  }
   function pick(){
     var w=window.innerWidth, h=window.innerHeight;
     var m = w>=900 ? (h>=640 ? 'hz' : 'flat') : (h>=600 ? 'v' : 'flat');
+    placeFoot(m==='hz');
     if(m!==mode){ root.classList.remove('mode-hz','mode-v','mode-flat'); root.classList.add('mode-'+m); mode=m; resetAll(); root.style.removeProperty('--vw'); navs.forEach(function(a){ a.classList.remove('on'); }); }
     if(mode==='hz'){ buildHz(); } else if(mode==='v'){ buildV(); }
   }
