@@ -113,6 +113,7 @@ body{ font-family:var(--ko); font-size:16px; line-height:1.75; color:var(--body)
   .snav a{ padding:8px 2px; }
 }
 @media (max-width:359.98px){ .snav{ font-size:.84rem; } .logo .en{ display:none; } }
+@media (max-width:899.98px) and (max-height:599.98px){ .hero-bg{ height:170px !important; } .hero > .wrap{ padding-top:110px !important; } }
 
 /* ===== 섹션 (세로 기본 = 휴대폰 · 낮은 화면 · JS 없음) ===== */
 /* 첫 화면 */
@@ -134,9 +135,12 @@ body{ font-family:var(--ko); font-size:16px; line-height:1.75; color:var(--body)
 .hero .cta .btn.line{ background:rgba(251,243,230,.7); }
 @media (max-width:899.98px){
   .hero{ display:block; min-height:0; padding:0 0 clamp(44px,8vw,64px); }
-  .hero-bg{ bottom:auto; height:clamp(260px,72vw,520px); }
+  .hero-bg{ bottom:auto; height:clamp(200px,54vw,460px); }
   .hero-bg::after{ background:linear-gradient(180deg, rgba(251,243,230,0) 0%, rgba(251,243,230,0) 55%, rgba(251,243,230,1) 100%); }
-  .hero > .wrap{ padding-top:clamp(200px,58vw,420px); }
+  .hero > .wrap{ padding-top:clamp(120px,34vw,340px); }
+  .hero .where{ margin-top:12px; }
+  .hero h1{ margin:14px 0 16px; }
+  .hero .cta{ margin-top:24px; }
   .hero-txt{ max-width:none; }
   .flow .fd{ display:none; } .flow .fm{ display:inline; }
   .flow path.fm{ stroke:#fff; stroke-width:1.6; }
@@ -171,7 +175,7 @@ body{ font-family:var(--ko); font-size:16px; line-height:1.75; color:var(--body)
 .chap .eyebrow{ color:var(--pink); }
 .chap-head{ padding:clamp(24px,4vw,48px) var(--edge) 0; }
 .chap-def{ margin-top:16px; color:var(--on-wine-mute); max-width:30em; }
-.chap-pin{ position:relative; overflow:hidden; }
+.chap-pin{ position:relative; overflow:hidden; overflow:clip; }
 .track{ position:relative; }
 .panel{ padding:20px var(--edge); }
 .pn-intro, .pn-hint, .ticks, .line-x, .pn-copy{ display:none; }
@@ -219,11 +223,11 @@ body{ font-family:var(--ko); font-size:16px; line-height:1.75; color:var(--body)
 /* 꽃 띠 — 위는 와인에서, 아래는 진홍으로 번짐 */
 .band{ position:relative; overflow:hidden; color:#fff; background:linear-gradient(180deg, var(--wine) 0%, var(--crim) 60%, var(--crim) 100%); }
 .band img{ width:100%; height:clamp(320px,40vw,480px); object-fit:cover; -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%); }
-.band::before{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(90,13,23,.78) 0%, rgba(110,19,32,.5) 46%, rgba(110,19,32,0) 100%); z-index:1; }
+.band::before{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(90,13,23,.92) 0%, rgba(90,13,23,.82) 38%, rgba(110,19,32,.35) 70%, rgba(110,19,32,0) 100%); z-index:1; }
 .band .band-in{ position:absolute; inset:0; z-index:2; display:flex; align-items:center; }
-.band blockquote{ font-family:var(--serif); font-weight:200; font-size:clamp(1.4rem,3.2vw,2.4rem); line-height:1.5; max-width:15em; }
-.band .en{ display:block; margin-bottom:18px; color:#F7D5CF; }
-@media (max-width:599.98px){ .band::before{ background:linear-gradient(180deg, rgba(90,13,23,.35) 0%, rgba(90,13,23,.75) 100%); } }
+.band blockquote{ font-family:var(--serif); font-weight:300; font-size:clamp(1.4rem,3.2vw,2.4rem); line-height:1.5; max-width:15em; }
+.band .en{ display:block; margin-bottom:18px; color:#fff; }
+@media (max-width:599.98px){ .band::before{ background:linear-gradient(180deg, rgba(90,13,23,.72) 0%, rgba(90,13,23,.88) 100%); } }
 
 /* 가격 — 위쪽이 진홍에서 크림으로 번짐 */
 .program{ padding:clamp(120px,14vw,180px) 0 clamp(72px,10vw,120px); background:linear-gradient(180deg, var(--crim) 0px, var(--paper) clamp(120px,14vw,180px), var(--paper) 100%); }
@@ -250,6 +254,7 @@ html[data-br="gj"] .ap{ display:none !important; }
 .items li{ display:flex; align-items:baseline; gap:10px; padding:7px 0; }
 .items li + li{ border-top:1px dotted var(--rule2); }
 .items .nm{ color:var(--ink); font-weight:600; }
+.items .nm i, .wd-pr i{ white-space:nowrap; }
 .items .nm i{ font-style:normal; font-weight:400; color:var(--mute); font-size:.9rem; margin-left:4px; }
 .items .dots{ flex:1 1 auto; min-width:16px; border-bottom:1px dotted var(--rule2); transform:translateY(-4px); }
 .items .pr{ font-family:var(--serif); font-weight:400; color:var(--ink); font-size:1.08rem; white-space:nowrap; }
@@ -260,6 +265,7 @@ html[data-br="gj"] .ap{ display:none !important; }
 .invite h3{ font-family:var(--serif); font-weight:300; color:var(--ink); font-size:clamp(1.35rem,2.2vw,1.65rem); line-height:1.35; margin:12px 0 14px; }
 .invite .price{ font-family:var(--serif); font-weight:400; color:var(--red); font-size:clamp(1.6rem,3vw,2rem); line-height:1.2; }
 .invite .price small{ display:block; font-family:var(--ko); font-size:.8rem; font-weight:400; color:var(--mute); margin-top:8px; }
+.invite .note .kk{ color:var(--red); font-weight:600; border-bottom:1px solid currentColor; }
 .invite .note{ margin-top:16px; padding-top:14px; border-top:1px dashed var(--rule2); font-size:.86rem; color:var(--mute); }
 @media (max-width:899.98px){
   .rx-sheet{ width:100%; }
@@ -339,7 +345,7 @@ html[data-br="gj"] .ap{ display:none !important; }
 
 /* ===== PC · 페이지 전체 가로 (html.mode-hz) ===== */
 .mode-hz main{ position:relative; }
-.mode-hz .hz-pin{ position:sticky; top:var(--head); height:calc(100vh - var(--head)); overflow:hidden; }
+.mode-hz .hz-pin{ position:sticky; top:var(--head); height:calc(100vh - var(--head)); overflow:hidden; overflow:clip; } /* clip = Tab 포커스로 옆으로 밀리지 않게(R-149) */
 .mode-hz .hz-track{ position:absolute; left:0; top:0; height:100%; display:flex; will-change:transform; }
 .mode-hz .hz-track > *{ flex:0 0 auto; height:100%; }
 .mode-hz .hz-gap{ display:block; width:calc(var(--vw) * .45); }
@@ -379,7 +385,7 @@ html[data-br="gj"] .ap{ display:none !important; }
 /* 꽃 띠 */
 .mode-hz .band{ overflow:visible; }
 .mode-hz .band img{ height:100%; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 22%, #000 66%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 22%, #000 66%, transparent 100%); }
-.mode-hz .band::before{ background:linear-gradient(90deg, rgba(90,13,23,.6) 0%, rgba(110,19,32,.35) 50%, rgba(110,19,32,0) 80%); }
+.mode-hz .band::before{ background:linear-gradient(90deg, rgba(90,13,23,.88) 0%, rgba(90,13,23,.8) 42%, rgba(110,19,32,.3) 66%, rgba(110,19,32,0) 82%); }
 /* 가격 — 메뉴 두 칸 */
 .mode-hz .program{ padding:0; display:flex; flex-direction:column; justify-content:center; }
 .mode-hz .program .wrap{ width:100%; }
@@ -588,7 +594,7 @@ html[data-br="gj"] .ap{ display:none !important; }
         <p class="en eyebrow" lang="en">Welcome</p>
         <h3 id="inv-h">첫 방문<br />웰컴 체험가</h3>
         <p class="price"><span class="ap">변동<small>압구정점 · 네이버 표기 「변동」 · 문의해 주세요</small></span><span class="gj">무료<small>광주점 · 네이버 표기 기준</small></span></p>
-        <p class="note">희망 예약 시간이 전체 마감이면 문자 · 톡 주세요.</p>
+        <p class="note">희망 예약 시간이 전체 마감이면 문자 · 톡 주세요.<span class="gj"> <a class="kk" href="https://pf.kakao.com/_Nxfxotxb" target="_blank" rel="noopener">카카오톡으로 →</a></span></p>
         <img class="seal" src="sb-mark.png" alt="" width="240" height="241" loading="lazy" decoding="async" />
       </aside>
     </div>
@@ -610,7 +616,7 @@ html[data-br="gj"] .ap{ display:none !important; }
     </div>
     <div class="br-grid">
       <article class="br ap-card" aria-labelledby="ap-h" data-stop>
-        <div class="br-map"><iframe title="수아벨라 압구정점 지도" src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C163%EA%B8%B8%2013-4&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="br-map"><iframe title="수아벨라 압구정점 지도" src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C163%EA%B8%B8%2013-4&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe></div>
         <div class="br-body">
           <h3 id="ap-h"><span class="en" lang="en">Seoul · Apgujeong</span>압구정점</h3>
           <dl class="br-rows">
@@ -629,7 +635,7 @@ html[data-br="gj"] .ap{ display:none !important; }
         </div>
       </article>
       <article class="br gj-card" aria-labelledby="gj-h" data-stop>
-        <div class="br-map"><iframe title="수아벨라 광주점 지도" src="https://www.google.com/maps?q=%EA%B4%91%EC%A3%BC%20%EC%84%9C%EA%B5%AC%20%EA%B5%B0%EB%B6%84%EB%A1%9C139%EB%B2%88%EA%B8%B8%2015&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="br-map"><iframe title="수아벨라 광주점 지도" src="https://www.google.com/maps?q=%EA%B4%91%EC%A3%BC%20%EC%84%9C%EA%B5%AC%20%EA%B5%B0%EB%B6%84%EB%A1%9C139%EB%B2%88%EA%B8%B8%2015&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe></div>
         <div class="br-body">
           <h3 id="gj-h"><span class="en" lang="en">Gwangju · Hwajeong</span>광주점</h3>
           <dl class="br-rows">
@@ -819,6 +825,19 @@ html[data-br="gj"] .ap{ display:none !important; }
   fps.forEach(function(fp){ fp.style.strokeDasharray='1'; fp.style.strokeDashoffset='1'; });
   var t0=0, D=1800, S=30;
   var iv=setInterval(function(){ t0+=S; var p=Math.min(t0/D,1); intro=1-Math.pow(1-p,3); fps.forEach(function(fp){ fp.style.strokeDashoffset=String(1-intro); }); if(mode==='hz'){ updHz(); } if(p>=1){ clearInterval(iv); } }, S);
+
+  /* Tab 포커스: 가로 모드에서 화면 밖 요소로 가면 그 장으로 세로 위치를 맞춤(R-149) */
+  function syncFocus(el){
+    if(mode!=='hz' || !el) return; hzPin.scrollLeft=0;
+    var st=el.closest ? el.closest('[data-stop]') : null; if(!st || !hzTrack.contains(st)) return;
+    hzTrack.style.transform='none'; var r0=hzTrack.getBoundingClientRect().left, x=st.getBoundingClientRect().left-r0; updHz();
+    var best=0; X.forEach(function(v,i){ if(Math.abs(v-x)<Math.abs(X[best]-x)) best=i; });
+    var headH=parseFloat(getComputedStyle(hzPin).top)||0, y=main.getBoundingClientRect().top+window.pageYOffset-headH+best*segH;
+    if(Math.abs(window.pageYOffset-y)>2){ window.scrollTo(0,y); } updHz();
+  }
+  document.addEventListener('focusin',function(e){ syncFocus(e.target); });
+  document.addEventListener('keyup',function(e){ if(e.key==='Tab'){ syncFocus(document.activeElement); } }); /* 지도 iframe처럼 focusin이 안 오는 요소 */
+  hzPin.addEventListener('scroll',function(){ if(hzPin.scrollLeft){ hzPin.scrollLeft=0; } });
 
   /* 메뉴 · 앵커: 가로 모드에선 그 장이 화면 가운데 오는 세로 위치로 */
   window.__hzY=function(id){
