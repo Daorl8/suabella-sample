@@ -113,7 +113,6 @@ body{ font-family:var(--ko); font-size:16px; line-height:1.75; color:var(--body)
   .snav a{ padding:8px 2px; }
 }
 @media (max-width:359.98px){ .snav{ font-size:.84rem; } .logo .en{ display:none; } }
-@media (max-width:899.98px) and (max-height:599.98px){ .hero-bg{ height:170px !important; } .hero > .wrap{ padding-top:110px !important; } }
 
 /* ===== 섹션 (세로 기본 = 휴대폰 · 낮은 화면 · JS 없음) ===== */
 /* 첫 화면 */
@@ -145,6 +144,7 @@ body{ font-family:var(--ko); font-size:16px; line-height:1.75; color:var(--body)
   .flow .fd{ display:none; } .flow .fm{ display:inline; }
   .flow path.fm{ stroke:#fff; stroke-width:1.6; }
 }
+@media (max-width:899.98px) and (max-height:599.98px) and (orientation:landscape){ .hero-bg{ height:130px; } .hero > .wrap{ padding-top:84px; } .hero h1{ font-size:2rem; } } /* 휴대폰 가로 */
 
 /* 이름 — 아래쪽이 와인으로 번짐(다음 장과 이어짐) */
 .name{ padding:clamp(72px,10vw,136px) 0 clamp(170px,20vw,240px); background:linear-gradient(180deg, var(--paper) 0%, var(--paper) calc(100% - clamp(150px,18vw,220px)), var(--wine) 100%); }
@@ -334,9 +334,9 @@ html[data-br="gj"] .ap{ display:none !important; }
 .mode-v .pn-intro{ display:flex; }
 .mode-v .pn-hint{ display:flex; align-items:center; gap:12px; margin-top:14px; color:var(--on-wine-mute); font-size:.86rem; }
 .mode-v .pn-hint::after{ content:""; width:48px; height:1px; background:var(--pink); }
-.mode-v .line-x{ display:block; position:absolute; left:0; top:calc(clamp(16px,4vh,28px) + (var(--vw) - 2 * var(--pad)) * 9 / 16 + 4px); height:96px; pointer-events:none; }
+.mode-v .line-x{ display:block; position:absolute; left:0; top:calc(clamp(16px,4vh,28px) + min((var(--vw) - 2 * var(--pad)) * 9 / 16, 100% - 270px) + 4px); height:96px; pointer-events:none; }
 .mode-v .line-x path{ fill:none; stroke:var(--pink); stroke-width:1.2; vector-effect:non-scaling-stroke; opacity:.85; }
-.mode-v .cam{ position:absolute; margin:0; top:clamp(16px,4vh,28px); left:var(--pad); right:var(--pad); max-width:none; aspect-ratio:16/9; z-index:2; box-shadow:0 18px 50px rgba(0,0,0,.25); }
+.mode-v .cam{ position:absolute; margin:0; top:clamp(16px,4vh,28px); left:var(--pad); right:var(--pad); max-width:none; aspect-ratio:16/9; max-height:calc(100% - 270px); z-index:2; box-shadow:0 18px 50px rgba(0,0,0,.25); }
 .mode-v .ticks{ display:flex; gap:8px; position:absolute; left:var(--pad); bottom:clamp(16px,3vh,24px); z-index:3; }
 .mode-v .pn-num{ font-size:clamp(2.4rem,11vw,3.4rem); }
 .mode-v .pn-key{ margin:10px 0 6px; }
@@ -412,6 +412,29 @@ html[data-br="gj"] .ap{ display:none !important; }
 .mode-hz .ft-grid{ grid-template-columns:minmax(0,1fr); gap:26px; }
 .mode-hz .site-foot .logo img{ height:84px; }
 .mode-hz .site-foot .copy{ margin-top:28px; }
+/* 낮은 PC 창(높이 800 미만): 가격 · 지점 장을 틀 안에 맞게 압축 */
+@media (max-height:799.98px){
+  .mode-hz .pg-head{ margin-bottom:8px; }
+  .mode-hz .pg-head .h2{ font-size:1.6rem; margin-top:4px; }
+  .mode-hz .rx-tabs button{ min-height:38px; }
+  .mode-hz .rx-sheet{ padding:14px 26px 12px; }
+  .mode-hz .rx-top{ padding-bottom:8px; }
+  .mode-hz .rx-top b{ font-size:1.1rem; }
+  .mode-hz .cat{ padding:7px 0; }
+  .mode-hz .cat h3 .en{ margin-top:2px; }
+  .mode-hz .items li{ padding:3px 0; }
+  .mode-hz .rx-foot{ margin-top:6px; }
+  .mode-hz .invite{ top:34px; padding:18px 22px 70px; }
+  .mode-hz .invite h3{ margin:6px 0 8px; font-size:1.3rem; }
+  .mode-hz .invite .note{ margin-top:10px; padding-top:10px; }
+  .mode-hz .br-body{ padding:16px 20px; }
+  .mode-hz .br-body h3{ font-size:1.3rem; }
+  .mode-hz .br-rows{ margin-top:10px; }
+  .mode-hz .br-rows > div{ padding:5px 0; font-size:.88rem; line-height:1.55; }
+  .mode-hz .br-btns{ padding-top:12px; }
+  .mode-hz .br-btns .btn{ min-height:42px; }
+}
+@media (max-width:1099.98px){ .mode-hz .br{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); } }
 </style>
 </head>
 <body>
@@ -541,7 +564,7 @@ html[data-br="gj"] .ap{ display:none !important; }
 </section>
 
 <!-- 꽃 띠 -->
-<div class="band" role="img" aria-label="붉은 꽃 위에 적힌 수아벨라의 문장" data-bg="#7A1422" data-stop>
+<div class="band" data-bg="#7A1422" data-stop>
   <img src="sb-flower.webp" alt="" width="1080" height="486" loading="lazy" decoding="async" />
   <div class="band-in"><div class="wrap" style="width:100%">
     <blockquote class="reveal"><span class="en" lang="en">Our line</span>단순히 작아 보이는 얼굴을 넘어, 본연의 균형을 따라 자연스럽게 흐르는 고운 선.</blockquote>
@@ -730,13 +753,13 @@ html[data-br="gj"] .ap{ display:none !important; }
   }
 
   /* ===== PC: 페이지 전체 가로 ===== */
-  var X=[], W=0, VW=0, pinH=0, segH=0, chapL=0, secIdx={};
+  var X=[], W=0, VW=0, pinH=0, segH=0, chapL=0, secIdx={}, stopEls=[];
   function buildHz(){
     VW=hzPin.clientWidth; root.style.setProperty('--vw', VW+'px');
     hzTrack.style.transform='none';
     pinH=hzPin.clientHeight;
     var r0=hzTrack.getBoundingClientRect().left;
-    var stops=[].slice.call(hzTrack.querySelectorAll('[data-stop]'));
+    var stops=[].slice.call(hzTrack.querySelectorAll('[data-stop]')); stopEls=stops;
     X=stops.map(function(el){ return el.getBoundingClientRect().left-r0; });
     W=hzTrack.scrollWidth; hzTrack.style.width=W+'px';
     chapL=chap.getBoundingClientRect().left-r0;
@@ -758,8 +781,8 @@ html[data-br="gj"] .ap{ display:none !important; }
     hzTrack.style.backgroundImage='linear-gradient(90deg,'+st.join(',')+')';
     /* 선: 트랙 끝까지 이어지는 물결 · 밝은 곳은 빨강 · 어두운 곳은 분홍 */
     lineHzs.setAttribute('viewBox','0 0 '+W+' '+pinH); lineHzs.style.width=W+'px';
-    var d='M0 '+(pinH*.86).toFixed(1), x=0, up=true, sx=Math.max(420,VW*.42);
-    while(x<W){ var nx=Math.min(W,x+sx), dx2=(nx-x)*.4, y0=pinH*(up?.93:.80), y1=pinH*(up?.80:.93); d+=' C '+(x+dx2).toFixed(1)+' '+y0.toFixed(1)+', '+(nx-dx2).toFixed(1)+' '+y1.toFixed(1)+', '+nx.toFixed(1)+' '+y1.toFixed(1); x=nx; up=!up; }
+    var d='M0 '+(pinH*(pinH<700?.94:.86)).toFixed(1), x=0, up=true, sx=Math.max(420,VW*.42);
+    while(x<W){ var nx=Math.min(W,x+sx), dx2=(nx-x)*.4, lo=pinH<700?.91:.80, hi=pinH<700?.97:.93, y0=pinH*(up?hi:lo), y1=pinH*(up?lo:hi); d+=' C '+(x+dx2).toFixed(1)+' '+y0.toFixed(1)+', '+(nx-dx2).toFixed(1)+' '+y1.toFixed(1)+', '+nx.toFixed(1)+' '+y1.toFixed(1); x=nx; up=!up; }
     lineHz.setAttribute('d',d); lineHz.style.strokeDasharray='1';
     grad.setAttribute('x2',W);
     while(grad.firstChild){ grad.removeChild(grad.firstChild); }
@@ -808,16 +831,49 @@ html[data-br="gj"] .ap{ display:none !important; }
     if(inTrack && foot.parentNode!==hzTrack){ hzTrack.appendChild(fgap); hzTrack.appendChild(foot); foot.setAttribute('data-stop',''); }
     if(!inTrack && foot.parentNode===hzTrack){ hzTrack.removeChild(fgap); main.parentNode.insertBefore(foot, main.nextSibling); foot.removeAttribute('data-stop'); }
   }
+  /* 지금 보고 있는 장 기억 · 모드 · 크기가 바뀐 뒤 그 장으로 되돌림(R-151) */
+  function curAnchor(){
+    var headH=document.querySelector('.site-head').getBoundingClientRect().height;
+    if(mode==='hz' && stopEls.length){
+      var y=clamp((parseFloat(getComputedStyle(hzPin).top)||0)-main.getBoundingClientRect().top,0,segH*(X.length-1));
+      return stopEls[Math.round(segH ? y/segH : 0)];
+    }
+    var c=[].slice.call(document.querySelectorAll('main section, main .band, .site-foot')), a=null;
+    c.forEach(function(el){ if(el.getBoundingClientRect().top<=headH+20) a=el; });
+    return a;
+  }
+  function restore(el){
+    if(!el) return;
+    if(mode==='hz'){
+      var st=el.hasAttribute('data-stop') ? el : (el.querySelector('[data-stop]') || el.closest('[data-stop]'));
+      var i=stopEls.indexOf(st); if(i<0) return;
+      var headH=parseFloat(getComputedStyle(hzPin).top)||0;
+      window.scrollTo(0, main.getBoundingClientRect().top+window.pageYOffset-headH+i*segH);
+    } else {
+      var sec=el.closest('main section, main .band, .site-foot') || el;
+      var hh=document.querySelector('.site-head').getBoundingClientRect().height;
+      window.scrollTo(0, Math.max(0, sec.getBoundingClientRect().top+window.pageYOffset-hh));
+    }
+  }
+  var first=true, lastW=window.innerWidth, seen=null;
   function pick(){
     var w=window.innerWidth, h=window.innerHeight;
     var m = w>=900 ? (h>=640 ? 'hz' : 'flat') : (h>=600 ? 'v' : 'flat');
+    /* 휴대폰: 폭이 그대로이고 높이만 바뀌면(주소창 접힘 · 펼침) 모드 유지 */
+    if(!first && w<900 && w===lastW && mode){ m=mode; }
+    lastW=w;
+    var anc=first ? null : (seen || curAnchor()); /* 크기가 바뀌기 전 스크롤 때 기억한 장 */
     placeFoot(m==='hz');
     if(m!==mode){ root.classList.remove('mode-hz','mode-v','mode-flat'); root.classList.add('mode-'+m); mode=m; resetAll(); root.style.removeProperty('--vw'); navs.forEach(function(a){ a.classList.remove('on'); }); }
     if(mode==='hz'){ buildHz(); } else if(mode==='v'){ buildV(); }
+    if(anc){ restore(anc); setTimeout(function(){ restore(anc); seen=anc; },80); }
+    /* 첫 진입 주소에 #장 이름이 있으면 그 장으로(가로 모드) */
+    first=false;
   }
-  window.addEventListener('scroll',function(){ if(tk) return; tk=true; requestAnimationFrame(function(){ tk=false; if(mode==='hz') updHz(); else if(mode==='v') updV(); }); },{passive:true});
+  window.addEventListener('scroll',function(){ if(tk) return; tk=true; requestAnimationFrame(function(){ tk=false; if(mode==='hz') updHz(); else if(mode==='v') updV(); seen=curAnchor(); }); },{passive:true});
   var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(pick,120); });
-  window.addEventListener('load',pick);
+  function goHash(){ if(mode!=='hz' || !location.hash || !window.__hzY) return false; var yy=window.__hzY(location.hash); if(yy===null) return false; window.scrollTo(0,yy); updHz(); return true; }
+  window.addEventListener('load',function(){ if(mode==='hz'){ var a=curAnchor(); buildHz(); if(!goHash()){ restore(a); } } else if(mode==='v'){ buildV(); } });
   pick();
 
   /* 첫 화면 선 — 1.8초 그려짐(setInterval) · 가로 모드에선 긴 선의 첫 구간 */
@@ -845,6 +901,8 @@ html[data-br="gj"] .ap{ display:none !important; }
     var headH=parseFloat(getComputedStyle(hzPin).top)||0;
     return main.getBoundingClientRect().top+window.pageYOffset-headH+secIdx[key]*segH;
   };
+  /* 첫 진입 주소에 #장 이름이 있으면 그 장으로(가로 모드 · R-151) */
+  goHash();
 })();
 </script>
 <script>
